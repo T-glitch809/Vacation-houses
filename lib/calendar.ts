@@ -12,9 +12,9 @@ function details(b: Booking, house: House) {
 export function icsFor(b: Booking, house: House) {
   const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
   const lines = [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Druzinske hise//SL", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Nas drugi dom//SL", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:${b.id}@druzinske-hise`,
+    `UID:${b.id}@nasdrugidom`,
     `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${compact(b.start_date)}`,
     `DTEND;VALUE=DATE:${compact(b.end_date)}`,

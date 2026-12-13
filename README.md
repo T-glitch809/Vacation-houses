@@ -1,6 +1,6 @@
-# Bohinj houses
+# Naš drugi dom
 
-The family booking site for the Bohinj houses. Built with Next.js, Supabase (database + login), and Vercel (hosting). Everything runs on free plans.
+"Our second home": the family booking site for the houses in Bohinj and Aurisina. Built with Next.js, Supabase (database + login), and Vercel (hosting). Everything runs on free plans.
 
 ## What it does
 
@@ -27,22 +27,22 @@ The family booking site for the Bohinj houses. Built with Next.js, Supabase (dat
 ### 2. Gmail for sending emails
 Supabase's built-in email only reaches its own team members, so we use a Gmail account instead.
 1. Use a Gmail account (making a new one for the family is fine). Turn on 2-step verification.
-2. Open https://myaccount.google.com/apppasswords, create an app password called "Bohinj", and copy the 16 letters.
+2. Open https://myaccount.google.com/apppasswords, create an app password called "Nas drugi dom", and copy the 16 letters.
 3. In Supabase, go to **Authentication → Emails → SMTP Settings** and enable custom SMTP: host `smtp.gmail.com`, port `465`, user = the Gmail address, password = the app password, sender = the same Gmail address.
 4. In **Authentication → Emails → Templates → Magic Link**, make sure the code is included. For example:
    ```html
    <h2>Prijava / Sign in</h2>
-   <p><a href="{{ .ConfirmationURL }}">Prijava v Bohinj</a></p>
+   <p><a href="{{ .ConfirmationURL }}">Prijava · Naš drugi dom</a></p>
    <p>Koda / Code: <strong>{{ .Token }}</strong></p>
    ```
 5. In **Authentication → URL Configuration**, set the Site URL to your Vercel address (from step 3) and add `https://YOUR-SITE.vercel.app/auth/callback` under Redirect URLs.
 
 ### 3. Vercel (hosting)
 1. Sign up at https://vercel.com with your GitHub account.
-2. Click **Add New → Project** and import `Vacation-houses`.
+2. Click **Add New → Project** and import `Vacation-houses`. Name the project **nasdrugidom** so the address becomes `nasdrugidom.vercel.app`.
 3. Under **Environment Variables**, add everything from `.env.example`:
    - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (from Supabase)
-   - `NEXT_PUBLIC_SITE_URL`: your site address, for example `https://vacation-houses.vercel.app`
+   - `NEXT_PUBLIC_SITE_URL`: your site address, for example `https://nasdrugidom.vercel.app`
    - `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_USER`, `SMTP_PASS` (the app password), `MAIL_FROM`
    - `CRON_SECRET`: any long random string
 4. Click Deploy. The daily job (auto-decline and reminders) runs on its own at 07:00 Slovenian time in winter (06:00 UTC).

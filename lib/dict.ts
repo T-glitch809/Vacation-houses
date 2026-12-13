@@ -1,7 +1,7 @@
 export type Lang = "sl" | "en";
 
 const sl = {
-  brand: "Družinske hiše",
+  brand: "Naš drugi dom",
   tagline: "Bohinj in Kras",
   loginTitle: "Dobrodošli doma",
   loginLead: "Vpišite e-pošto. Poslali vam bomo povezavo in kodo za prijavo.",
@@ -119,7 +119,7 @@ const sl = {
 };
 
 const en: typeof sl = {
-  brand: "Family houses",
+  brand: "Our second home",
   tagline: "Bohinj and the Karst",
   loginTitle: "Welcome home",
   loginLead: "Enter your email and we'll send you a sign-in link and code.",

@@ -20,7 +20,7 @@ type Attachment = { filename: string; content: string; contentType: string };
 export async function sendMail(to: string | null | undefined, subject: string, lines: string[], path = "/houses", attachments: Attachment[] = []) {
   if (!to) return;
   const t = tx();
-  const text = [...lines, "", site() + path].join("\n");
+  const text = [...lines, "", "Naš drugi dom", site() + path].join("\n");
   if (!t) {
     console.log("[mail skipped, no SMTP]", to, subject);
     return;
@@ -28,9 +28,10 @@ export async function sendMail(to: string | null | undefined, subject: string, l
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const html = `<div style="font-family:Georgia,serif;font-size:16px;line-height:1.6;color:#1b2228;max-width:520px">
 ${lines.map((l) => `<p style="margin:0 0 12px">${esc(l)}</p>`).join("")}
-<p style="margin:24px 0 0"><a href="${esc(site() + path)}" style="color:#1f6f78">${esc(site().replace(/^https?:\/\//, "") + path)}</a></p></div>`;
+<p style="margin:28px 0 4px;font-size:18px">Naš drugi dom</p>
+<p style="margin:0"><a href="${esc(site() + path)}" style="color:#1f6f78">${esc(site().replace(/^https?:\/\//, "") + path)}</a></p></div>`;
   try {
-    await t.sendMail({ from: process.env.MAIL_FROM || process.env.SMTP_USER, to, subject, text, html, attachments });
+    await t.sendMail({ from: process.env.MAIL_FROM || `"Naš drugi dom" <${process.env.SMTP_USER}>`, to, subject, text, html, attachments });
   } catch (e) {
     console.error("mail failed", e);
   }
