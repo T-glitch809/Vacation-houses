@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { requireMember } from "@/lib/auth";
 import { getDict } from "@/lib/i18n";
 import { adminClient } from "@/lib/supabase/server";
@@ -51,7 +52,7 @@ export default async function Admin() {
                     ))}
                   </div>
                 </form>
-                <div className="row">
+                <div className="row" style={{ justifyContent: "flex-end" }}>
                   <button className="btn small" form={`m-${x.id}`}>{t.save}</button>
                   {x.id !== me.id && (
                     <form action={removeMember}>
@@ -89,6 +90,7 @@ export default async function Admin() {
           <div style={{ marginTop: 24 }}><AddHouseForm t={t} /></div>
         </section>
       </main>
+      <Footer />
     </>
   );
 }

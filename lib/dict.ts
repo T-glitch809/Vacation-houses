@@ -102,6 +102,10 @@ const sl = {
   total: "Skupaj",
   you: "vi",
   backHouses: "Vse hiše",
+  occupied: "Trenutno zasedeno",
+  freeNow: "Trenutno prosto",
+  nothingPlanned: "Ni načrtovanih bivanj",
+  coming: "Prihajajoča bivanja",
 };
 
 const en: typeof sl = {
@@ -206,6 +210,10 @@ const en: typeof sl = {
   total: "Total",
   you: "you",
   backHouses: "All houses",
+  occupied: "Occupied now",
+  freeNow: "Free right now",
+  nothingPlanned: "No stays planned",
+  coming: "Coming up",
 };
 
 export const DICT = { sl, en };

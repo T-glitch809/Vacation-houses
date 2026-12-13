@@ -36,6 +36,20 @@ export default function Calendar({ t, lang, today, houseId, me, isHost, bookings
   }, [view]);
 
   const on = (d: string) => bookings.filter((b) => b.start <= d && d < b.end);
+
+  // Give each stay a fixed row ("lane") so a stay reads as one continuous bar across days
+  const lanes = useMemo(() => {
+    const sorted = [...bookings].sort((a, b) => a.start.localeCompare(b.start) || b.end.localeCompare(a.end));
+    const ends: string[] = [];
+    const map = new Map<string, number>();
+    for (const b of sorted) {
+      let i = ends.findIndex((e) => e <= b.start);
+      if (i < 0) { i = ends.length; ends.push(b.end); } else ends[i] = b.end;
+      map.set(b.id, i);
+    }
+    return map;
+  }, [bookings]);
+  const nextDay = (d: string) => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10); };
   const overlapping = start && end ? bookings.filter((b) => b.start < end && start < b.end) : [];
 
   function pick(d: string) {
@@ -72,18 +86,25 @@ export default function Calendar({ t, lang, today, houseId, me, isHost, bookings
           const past = d < today;
           const inSel = start && (end ? d >= start && d <= end : d === start);
           const edge = d === start || d === end;
-          const cls = ["day", past && "past", d === today && "today", inSel && (edge ? "edge" : "sel")].filter(Boolean).join(" ");
+          const cls = ["day", (days.first + i) % 7 >= 5 && "wk", past && "past", d === today && "today", inSel && (edge ? "edge" : "sel")].filter(Boolean).join(" ");
           return (
             <button key={d} className={cls} onClick={() => pick(d)} disabled={past} aria-pressed={!!inSel}
               aria-label={`${nice(d)}${list.length ? ", " + list.map((b) => b.name).join(", ") : ""}`}>
               <span className="n">{i + 1}</span>
-              {list.slice(0, 3).map((b) => (
-                <span key={b.id} className={`chip ${b.status === "pending" ? "pending" : ""} ${b.member === me ? "mine" : ""}`}
-                  title={`${b.name} · ${b.status === "pending" ? t.pending : t.approved} · ${b.mode === "alone" ? t.alone : t.visitorsOk}`}>
-                  {b.name}
-                </span>
-              ))}
-              {list.length > 3 && <span className="chip more">+{list.length - 3}</span>}
+              {Array.from({ length: Math.min(3, Math.max(0, ...list.map((b) => (lanes.get(b.id) ?? 0) + 1))) }, (_, lane) => {
+                const b = list.find((x) => lanes.get(x.id) === lane);
+                if (!b) return <span key={lane} className="chip gap" />;
+                const col = (days.first + i) % 7;
+                const first = b.start === d || col === 0;
+                const last = nextDay(d) === b.end || col === 6;
+                const cls = ["chip", b.status === "pending" && "pending", b.member === me && "mine", first && "s", last && "e", b.mode === "alone" && "alone"].filter(Boolean).join(" ");
+                return (
+                  <span key={lane} className={cls} title={`${b.name} · ${b.status === "pending" ? t.pending : t.approved} · ${b.mode === "alone" ? t.alone : t.visitorsOk}`}>
+                    {first ? b.name : "\u00a0"}
+                  </span>
+                );
+              })}
+              {list.some((b) => (lanes.get(b.id) ?? 0) >= 3) && <span className="chip more">+{list.filter((b) => (lanes.get(b.id) ?? 0) >= 3).length}</span>}
             </button>
           );
         })}
@@ -99,7 +120,7 @@ export default function Calendar({ t, lang, today, houseId, me, isHost, bookings
       {start && !end && <p className="hint">{nice(start)} → {t.pickEnd}</p>}
 
       {start && end && (
-        <div ref={formRef} className="panel" style={{ marginTop: 28 }}>
+        <div ref={formRef} className="card" style={{ marginTop: 32 }}>
           <form action={action} className="stack">
             <input type="hidden" name="house_id" value={houseId} />
             <h3 style={{ margin: 0 }}>{nice(start)} – {nice(end)}</h3>

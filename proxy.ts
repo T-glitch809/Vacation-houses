@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // Keeps the login session fresh on every page load.
 export async function proxy(request: NextRequest) {
+  if (process.env.MOCK === "1") return NextResponse.next({ request });
   let response = NextResponse.next({ request });
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

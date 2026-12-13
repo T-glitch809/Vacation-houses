@@ -7,6 +7,8 @@ import { nightsLabel } from "@/lib/dict";
 import { adminClient } from "@/lib/supabase/server";
 import { currentSeason } from "@/lib/season";
 import { photoFor } from "@/lib/photo";
+import Scene from "@/components/Scene";
+import Footer from "@/components/Footer";
 import { today, fmt, nights } from "@/lib/dates";
 import { cancelBooking } from "@/app/actions";
 import type { Booking, Member } from "@/lib/types";
@@ -51,7 +53,8 @@ export default async function HousePage({ params }: { params: Promise<{ slug: st
   return (
     <>
       <Header member={me} isHost={isAnyHost} />
-      <section className="hero short" style={{ backgroundImage: `url(${photoFor(house.photo_url, season)})` }}>
+      <section className="hero short">
+        <Scene season={season} photo={photoFor(house.photo_url, season)} />
         <div className="wrap">
           <Link href="/houses" className="label" style={{ color: "rgba(255,255,255,.85)", textDecoration: "none" }}>← {t.backHouses}</Link>
           <h1 style={{ marginTop: 12 }}>{house.name}</h1>
@@ -146,6 +149,7 @@ export default async function HousePage({ params }: { params: Promise<{ slug: st
           </section>
         </aside>
       </main>
+      <Footer />
     </>
   );
 }

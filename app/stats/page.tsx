@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { requireMember } from "@/lib/auth";
 import { getDict } from "@/lib/i18n";
 import { adminClient } from "@/lib/supabase/server";
@@ -74,6 +75,7 @@ export default async function Stats({ searchParams }: { searchParams: Promise<{ 
           </table>
         </div>
       </main>
+      <Footer />
     </>
   );
 }
