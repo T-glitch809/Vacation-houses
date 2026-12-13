@@ -15,11 +15,11 @@ const db: Record<string, Record<string, unknown>[]> = {
     { id: M.spela, email: "spela@example.com", name: "Špela", is_admin: false },
   ],
   houses: [
-    { id: H.h1, slug: "hisa-1", name: "Hiša 1", host_id: M.tina, address: "Ribčev Laz 82a, 4265 Bohinjsko Jezero, Slovenija", scene: "alpine", lat: 46.2786, lon: 13.8888, webcam_url: "https://www.whatsupcams.com/en/webcams/slovenia/upper-carniola/bohinj/lake-bohinj-ribcev-laz/", rules: "Čevlji ostanejo v predsobi.\nPeč ugasnite pred odhodom.\nSmeti odnesite v zabojnik pri cesti.", photo_url: "", sort: 1 },
-    { id: H.h2, slug: "hisa-2", name: "Hiša 2", host_id: M.marko, address: "Aurisina Cave 24, 34011 Aurisina (TS), Italija", scene: "coast", lat: 45.755, lon: 13.667, webcam_url: "https://www.skylinewebcams.com/webcam/italia/friuli-venezia-giulia/trieste/portopiccolo.html", rules: "Drva so v lopi za hišo.", photo_url: "", sort: 2 },
+    { id: H.h1, slug: "bohinj", name: "Bohinj", host_id: M.tina, address: "Ribčev Laz 82a, 4265 Bohinjsko Jezero, Slovenija", scene: "alpine", lat: 46.2786, lon: 13.8888, webcam_url: "https://www.whatsupcams.com/en/webcams/slovenia/upper-carniola/bohinj/lake-bohinj-ribcev-laz/", rules: "Čevlji ostanejo v predsobi.\nPeč ugasnite pred odhodom.\nSmeti odnesite v zabojnik pri cesti.", photo_url: "", sort: 1 },
+    { id: H.h2, slug: "trst", name: "Trst", host_id: M.marko, address: "Aurisina Cave 24, 34011 Aurisina (TS), Italija", scene: "coast", lat: 45.755, lon: 13.667, webcam_url: "https://www.skylinewebcams.com/webcam/italia/friuli-venezia-giulia/trieste/portopiccolo.html", rules: "Drva so v lopi za hišo.", photo_url: "", sort: 2 },
   ],
   house_secrets: [
-    { house_id: H.h1, key_location: "V omarici za elektriko, koda 4721", wifi_name: "Bohinj-Hisa1", wifi_password: "triglav2864" },
+    { house_id: H.h1, key_location: "V omarici za elektriko, koda 4721", wifi_name: "NasDom-Bohinj", wifi_password: "triglav2864" },
     { house_id: H.h2, key_location: "Pri sosedu Janezu", wifi_name: "Fuzina", wifi_password: "jezero" },
   ],
   house_access: [

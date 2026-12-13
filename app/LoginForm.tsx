@@ -19,14 +19,14 @@ function Inner({ t, onReset }: { t: Dict; onReset: () => void }) {
     return (
       <form action={verifyAction} className="login">
         <p style={{ fontSize: 20, fontFamily: "var(--serif)" }}>{t.checkMail}</p>
-        <p style={{ opacity: 0.9 }}>{t.checkMailLead}</p>
+        <p className="muted">{t.checkMailLead}</p>
         <input type="hidden" name="email" value={state.email} />
         <label className="field">
-          <span style={{ color: "rgba(255,255,255,.85)" }}>{t.code} · {state.email}</span>
+          <span>{t.code} · {state.email}</span>
           <input type="text" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={10} required autoFocus />
         </label>
         {err && <p className="note err">{String(t[err])}</p>}
-        <button className="btn light" disabled={verifying}>{t.verify}</button>
+        <button className="btn" disabled={verifying}>{t.verify}</button>
         <button type="button" className="linkish" onClick={onReset}>{t.otherEmail}</button>
       </form>
     );
@@ -34,11 +34,11 @@ function Inner({ t, onReset }: { t: Dict; onReset: () => void }) {
   return (
     <form action={sendAction} className="login">
       <label className="field">
-        <span style={{ color: "rgba(255,255,255,.85)" }}>{t.email}</span>
+        <span>{t.email}</span>
         <input type="email" name="email" autoComplete="email" required />
       </label>
       {sent?.error && <p className="note err">{String(t[sent.error as keyof Dict])}</p>}
-      <button className="btn light" disabled={sending}>{t.sendLink}</button>
+      <button className="btn" disabled={sending}>{t.sendLink}</button>
     </form>
   );
 }

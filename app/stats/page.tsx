@@ -75,7 +75,7 @@ export default async function Stats({ searchParams }: { searchParams: Promise<{ 
           </table>
         </div>
       </main>
-      <Footer />
+      <Footer t={t} />
     </>
   );
 }

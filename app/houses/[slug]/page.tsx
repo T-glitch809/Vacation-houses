@@ -8,6 +8,8 @@ import { adminClient } from "@/lib/supabase/server";
 import { currentSeason } from "@/lib/season";
 import { photoFor, safeUrl } from "@/lib/photo";
 import { googleLink } from "@/lib/calendar";
+import { GALLERY } from "@/lib/photos";
+import Image from "next/image";
 import Scene from "@/components/Scene";
 import Footer from "@/components/Footer";
 import { today, fmt, nights } from "@/lib/dates";
@@ -55,7 +57,7 @@ export default async function HousePage({ params }: { params: Promise<{ slug: st
     <>
       <Header member={me} isHost={isAnyHost} />
       <section className="hero short">
-        <Scene season={season} kind={house.scene} photo={photoFor(house.photo_url, season, house.scene)} />
+        <Scene photo={photoFor(house.photo_url, season, house.scene)} alt={house.name} priority />
         <div className="wrap">
           <Link href="/houses" className="label" style={{ color: "rgba(255,255,255,.85)", textDecoration: "none" }}>← {t.backHouses}</Link>
           <h1 style={{ marginTop: 12 }}>{house.name}</h1>
@@ -67,6 +69,12 @@ export default async function HousePage({ params }: { params: Promise<{ slug: st
           )}
         </div>
       </section>
+
+      <div className="gallery wrap" aria-label="Galerija">
+        {(GALLERY[house.scene] ?? []).map((p, i) => (
+          <div key={i} className="g"><Image src={p} alt="" fill sizes="(max-width: 700px) 60vw, 25vw" placeholder="blur" /></div>
+        ))}
+      </div>
 
       <main className="wrap layout">
         <div>
@@ -164,7 +172,7 @@ export default async function HousePage({ params }: { params: Promise<{ slug: st
           </section>
         </aside>
       </main>
-      <Footer />
+      <Footer t={t} />
     </>
   );
 }

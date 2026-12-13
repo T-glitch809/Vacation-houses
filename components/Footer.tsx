@@ -1,10 +1,13 @@
-export default function Footer() {
+import Link from "next/link";
+import type { Dict } from "@/lib/dict";
+
+export default function Footer({ t }: { t: Dict }) {
   return (
     <footer className="foot">
       <div className="wrap">
-        <span>Naš drugi dom</span>
-        <span>Bohinj · 46°17′ N 13°53′ E</span>
-        <span>Nabrežina · 45°45′ N 13°40′ E</span>
+        <span>{t.brand}</span>
+        <span>Bohinj · Trst</span>
+        <Link href="/credits">{t.photoCredits}</Link>
       </div>
     </footer>
   );

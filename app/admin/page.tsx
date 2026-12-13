@@ -104,7 +104,7 @@ export default async function Admin() {
           <div style={{ marginTop: 24 }}><AddHouseForm t={t} /></div>
         </section>
       </main>
-      <Footer />
+      <Footer t={t} />
     </>
   );
 }

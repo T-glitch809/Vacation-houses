@@ -49,7 +49,7 @@ export default async function Houses() {
             {houses.map((h) => (
               <Link key={h.id} href={`/houses/${h.slug}`} className="house">
                 <div className="media">
-                <Scene season={season} kind={h.scene} photo={photoFor(h.photo_url, season, h.scene)} />
+                <Scene photo={photoFor(h.photo_url, season, h.scene)} alt={h.name} sizes="(max-width: 900px) 100vw, 50vw" priority />
                 <div className="cap">
                   {hostName(h.host_id) && <span className="label" style={{ color: "rgba(255,255,255,.8)" }}>{t.host}: {hostName(h.host_id)}</span>}
                   <h2>{h.name}</h2>
@@ -72,7 +72,7 @@ export default async function Houses() {
           </div>
         )}
       </main>
-      <Footer />
+      <Footer t={t} />
     </>
   );
 }

@@ -50,11 +50,13 @@ Supabase's built-in email only reaches its own team members, so we use a Gmail a
 ### 4. First login
 Open the site, enter your email, and sign in. Then go to **Nastavitve / Settings** to:
 - add family members (email + name) and tick which houses each person can see,
-- set the host of House 1 and House 2,
+- set the host of Bohinj and Trst,
 - rename the houses or add more.
 
 ## Photos
-The default photos are free Unsplash shots (Unsplash License) of Lake Bohinj, one per season, and of the Duino coast next to Aurisina, set in `lib/season.ts`. Local design preview without a database: `MOCK=1 npm run build && MOCK=1 npm start`. To use your own, put files in `public/` (for example `public/summer.jpg`) and change the links to `/summer.jpg`. You can give each house its own photo on the Settings page.
+Real photos of Lake Bohinj (one per season) and of the Duino-Aurisina coast near Trst are stored in `assets/photos/`, all free-licensed from Wikimedia Commons. The credits the licenses require are on the site's `/credits` page and in `lib/photos.ts`. To swap a photo, replace the file and update its credit. You can also give a house its own photo link on the Settings page.
+
+Local design preview without a database: `MOCK=1 npm run build && MOCK=1 npm start`.
 
 ## Local development
 ```bash

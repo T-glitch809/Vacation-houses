@@ -119,9 +119,9 @@ values ('YOUR_EMAIL@example.com', 'Admin', true)
 on conflict (email) do update set is_admin = true;
 
 insert into houses (slug, name, address, scene, lat, lon, webcam_url, sort) values
-  ('hisa-1', 'Hiša 1', 'Ribčev Laz 82a, 4265 Bohinjsko Jezero, Slovenija', 'alpine', 46.2786, 13.8888,
+  ('bohinj', 'Bohinj', 'Ribčev Laz 82a, 4265 Bohinjsko Jezero, Slovenija', 'alpine', 46.2786, 13.8888,
    'https://www.whatsupcams.com/en/webcams/slovenia/upper-carniola/bohinj/lake-bohinj-ribcev-laz/', 1),
-  ('hisa-2', 'Hiša 2', 'Aurisina Cave 24, 34011 Aurisina (TS), Italija', 'coast', 45.7550, 13.6670,
+  ('trst', 'Trst', 'Aurisina Cave 24, 34011 Aurisina (TS), Italija', 'coast', 45.7550, 13.6670,
    'https://www.skylinewebcams.com/webcam/italia/friuli-venezia-giulia/trieste/portopiccolo.html', 2)
 on conflict (slug) do nothing;
 
