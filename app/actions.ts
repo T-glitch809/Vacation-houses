@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { userClient, adminClient } from "@/lib/supabase/server";
 import { getMember, canSeeHouse } from "@/lib/auth";
 import { sendMail } from "@/lib/email";
+import { icsFor, googleLink } from "@/lib/calendar";
 import { today, isDate, nights, fmt } from "@/lib/dates";
 import type { Booking, Change, House, Member, Mode } from "@/lib/types";
 
@@ -189,11 +190,13 @@ export async function decide(fd: FormData) {
   const now = new Date().toISOString();
   const guest = await memberById(b.member_id);
   let subject = "", line = "";
+  let approvedStay: Booking | null = null;
 
   if (b.status === "pending") {
     await db.from("bookings").update(approve ? { status: "approved", updated_at: now } : { status: "declined", decline_reason: reason, updated_at: now }).eq("id", b.id);
     subject = approve ? `Potrjeno: ${house.name}` : `Zavrnjeno: ${house.name}`;
     line = approve ? `Vaše bivanje je potrjeno: ${span(b.start_date, b.end_date)}.` : `Vaša prošnja za ${span(b.start_date, b.end_date)} je zavrnjena.`;
+    if (approve) approvedStay = b;
   } else if (b.status === "approved" && b.pending_change) {
     const c = b.pending_change;
     if (approve && c.type === "cancel") {
@@ -205,6 +208,7 @@ export async function decide(fd: FormData) {
         pending_change: null, reminder_sent: false, updated_at: now,
       }).eq("id", b.id);
       line = `Sprememba je potrjena: ${span(c.start_date!, c.end_date!)}.`;
+      approvedStay = { ...b, start_date: c.start_date!, end_date: c.end_date!, guests: c.guests ?? b.guests, note: c.note ?? b.note };
     } else {
       await db.from("bookings").update({ pending_change: null, updated_at: now }).eq("id", b.id);
       line = `Sprememba ni potrjena. Velja prvotno bivanje: ${span(b.start_date, b.end_date)}.`;
@@ -212,7 +216,11 @@ export async function decide(fd: FormData) {
     subject = `${approve ? "Potrjeno" : "Zavrnjeno"}: sprememba, ${house.name}`;
   } else return;
 
-  await sendMail(guest?.email, subject, [line, !approve && reason ? `Razlog: ${reason}` : ""].filter(Boolean), `/houses/${house.slug}`);
+  const calLines = approvedStay ? ["Dodajte ga v svoj koledar: priponka .ics (Apple, Outlook) ali Google koledar:", googleLink(approvedStay, house)] : [];
+  const attachments = approvedStay
+    ? [{ filename: `${house.slug}-${approvedStay.start_date}.ics`, content: icsFor(approvedStay, house), contentType: "text/calendar; charset=utf-8" }]
+    : [];
+  await sendMail(guest?.email, subject, [line, !approve && reason ? `Razlog: ${reason}` : "", ...calLines].filter(Boolean), `/houses/${house.slug}`, attachments);
   refresh(house);
 }
 
@@ -296,6 +304,11 @@ export async function updateHouse(fd: FormData) {
     host_id: host,
     sort: parseInt(str(fd, "sort", 4)) || 0,
     photo_url: str(fd, "photo_url", 500),
+    webcam_url: /^https:\/\//.test(str(fd, "webcam_url", 500)) ? str(fd, "webcam_url", 500) : "",
+    address: str(fd, "address", 300),
+    scene: str(fd, "scene") === "coast" ? "coast" : "alpine",
+    lat: Number(str(fd, "lat", 20)) || 46.2786,
+    lon: Number(str(fd, "lon", 20)) || 13.8888,
   }).eq("id", id);
   revalidatePath("/admin");
   revalidatePath("/houses", "layout");

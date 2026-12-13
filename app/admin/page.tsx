@@ -82,7 +82,21 @@ export default async function Admin() {
                   </label>
                   <label className="field" style={{ width: 90 }}><span>{t.sort}</span><input type="number" name="sort" defaultValue={x.sort} /></label>
                 </div>
-                <label className="field"><span>{t.photo}</span><input type="url" name="photo_url" defaultValue={x.photo_url} placeholder="https://…" /></label>
+                <label className="field"><span>{t.address}</span><input type="text" name="address" defaultValue={x.address} /></label>
+                <div className="row">
+                  <label className="field grow"><span>{t.photo}</span><input type="url" name="photo_url" defaultValue={x.photo_url} placeholder="https://…" /></label>
+                  <label className="field grow"><span>{t.webcam}</span><input type="url" name="webcam_url" defaultValue={x.webcam_url} placeholder="https://…" /></label>
+                </div>
+                <div className="row">
+                  <label className="field grow"><span>{t.sceneLabel}</span>
+                    <select name="scene" defaultValue={x.scene}>
+                      <option value="alpine">{t.sceneAlpine}</option>
+                      <option value="coast">{t.sceneCoast}</option>
+                    </select>
+                  </label>
+                  <label className="field" style={{ width: 140 }}><span>{t.lat}</span><input type="text" inputMode="decimal" name="lat" defaultValue={x.lat} /></label>
+                  <label className="field" style={{ width: 140 }}><span>{t.lon}</span><input type="text" inputMode="decimal" name="lon" defaultValue={x.lon} /></label>
+                </div>
                 <div><button className="btn small">{t.save}</button> <span className="muted" style={{ marginLeft: 10, fontSize: 14 }}>/houses/{x.slug}</span></div>
               </form>
             ))}

@@ -2,6 +2,7 @@ export type Member = { id: string; email: string; name: string; is_admin: boolea
 export type House = {
   id: string; slug: string; name: string; host_id: string | null;
   address: string; rules: string; photo_url: string; sort: number;
+  scene: "alpine" | "coast"; lat: number; lon: number; webcam_url: string;
 };
 export type Change = {
   type: "edit" | "cancel"; start_date?: string; end_date?: string;

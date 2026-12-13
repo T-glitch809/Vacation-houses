@@ -15,7 +15,9 @@ function tx() {
 const site = () => process.env.NEXT_PUBLIC_SITE_URL || "";
 
 /** Sends a short plain email with a link back to the site. Never throws. */
-export async function sendMail(to: string | null | undefined, subject: string, lines: string[], path = "/houses") {
+type Attachment = { filename: string; content: string; contentType: string };
+
+export async function sendMail(to: string | null | undefined, subject: string, lines: string[], path = "/houses", attachments: Attachment[] = []) {
   if (!to) return;
   const t = tx();
   const text = [...lines, "", site() + path].join("\n");
@@ -28,7 +30,7 @@ export async function sendMail(to: string | null | undefined, subject: string, l
 ${lines.map((l) => `<p style="margin:0 0 12px">${esc(l)}</p>`).join("")}
 <p style="margin:24px 0 0"><a href="${esc(site() + path)}" style="color:#1f6f78">${esc(site().replace(/^https?:\/\//, "") + path)}</a></p></div>`;
   try {
-    await t.sendMail({ from: process.env.MAIL_FROM || process.env.SMTP_USER, to, subject, text, html });
+    await t.sendMail({ from: process.env.MAIL_FROM || process.env.SMTP_USER, to, subject, text, html, attachments });
   } catch (e) {
     console.error("mail failed", e);
   }

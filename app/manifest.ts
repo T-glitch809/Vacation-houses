@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Bohinj",
-    short_name: "Bohinj",
+    name: "Družinske hiše",
+    short_name: "Hiše",
     start_url: "/houses",
     display: "standalone",
     background_color: "#f4f1ea",

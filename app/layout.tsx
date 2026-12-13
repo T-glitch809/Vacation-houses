@@ -8,9 +8,9 @@ const serif = Bodoni_Moda({ subsets: ["latin", "latin-ext"], variable: "--serif"
 const sans = Jost({ subsets: ["latin", "latin-ext"], variable: "--sans", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Bohinj",
-  description: "Družinske hiše ob Bohinjskem jezeru",
-  appleWebApp: { capable: true, title: "Bohinj", statusBarStyle: "default" },
+  title: "Družinske hiše",
+  description: "Rezervacije družinskih hiš v Bohinju in na Krasu",
+  appleWebApp: { capable: true, title: "Hiše", statusBarStyle: "default" },
   robots: { index: false, follow: false },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1b2228" };

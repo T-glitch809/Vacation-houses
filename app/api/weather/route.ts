@@ -1,9 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getMember } from "@/lib/auth";
+import { getMember, visibleHouses } from "@/lib/auth";
 import { addDays, isDate, nights, today } from "@/lib/dates";
 
-// Lake Bohinj (Ribčev Laz)
-const LAT = 46.28, LON = 13.885;
 const DAILY = "temperature_2m_max,temperature_2m_min,precipitation_sum";
 type Day = { date: string; max: number; min: number; rain: number; kind: "forecast" | "typical" };
 
@@ -14,7 +12,11 @@ async function getJson(url: string) {
 }
 
 export async function GET(req: NextRequest) {
-  if (!(await getMember())) return NextResponse.json({ error: "auth" }, { status: 401 });
+  const me = await getMember();
+  if (!me) return NextResponse.json({ error: "auth" }, { status: 401 });
+  const house = (await visibleHouses(me)).find((h) => h.id === req.nextUrl.searchParams.get("house"));
+  if (!house) return NextResponse.json({ error: "house" }, { status: 404 });
+  const LAT = Number(house.lat) || 46.2786, LON = Number(house.lon) || 13.8888;
   const start = req.nextUrl.searchParams.get("start");
   const endParam = req.nextUrl.searchParams.get("end");
   if (!isDate(start) || !isDate(endParam) || endParam <= start) return NextResponse.json({ error: "dates" }, { status: 400 });

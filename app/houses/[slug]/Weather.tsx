@@ -4,18 +4,18 @@ import type { Dict } from "@/lib/dict";
 
 type Day = { date: string; max: number; min: number; rain: number; kind: "forecast" | "typical" };
 
-export default function Weather({ t, lang, start, end }: { t: Dict; lang: string; start: string; end: string }) {
+export default function Weather({ t, lang, start, end, houseId }: { t: Dict; lang: string; start: string; end: string; houseId: string }) {
   const [days, setDays] = useState<Day[] | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     let live = true;
     setDays(null); setFailed(false);
-    fetch(`/api/weather?start=${start}&end=${end}`)
+    fetch(`/api/weather?house=${houseId}&start=${start}&end=${end}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d) => live && setDays(d.days))
       .catch(() => live && setFailed(true));
     return () => { live = false; };
-  }, [start, end]);
+  }, [start, end, houseId]);
 
   const locale = lang === "sl" ? "sl-SI" : "en-GB";
   const typical = days?.some((d) => d.kind === "typical");

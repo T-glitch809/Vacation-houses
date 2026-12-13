@@ -1,4 +1,4 @@
-import type { Season } from "@/lib/season";
+import type { Season, SceneKind } from "@/lib/season";
 
 /* A drawn Bohinj scene (Julian Alps, the lake, the church of St John) in the season's colours.
    It sits under every photo, so the page still looks finished while a photo loads or if it fails. */
@@ -21,7 +21,59 @@ function treeline() {
 }
 const TREES = treeline();
 
-export default function Landscape({ season, className }: { season: Season; className?: string }) {
+// Karst coast near Aurisina: limestone cliffs, umbrella pines, Duino castle, the Gulf of Trieste
+const C: Record<Season, { sky: [string, string]; far: string; sea: string; shine: string; rock: string; rockDark: string; pine: string }> = {
+  winter: { sky: ["#b7c3c9", "#ecefee"], far: "#9aa8ae", sea: "#5f7d88", shine: "#c6d4d8", rock: "#d9d6cd", rockDark: "#a9a59a", pine: "#2c3a36" },
+  spring: { sky: ["#b4cdd6", "#f0efe6"], far: "#93a9ad", sea: "#3f7f8c", shine: "#b9d6d8", rock: "#e3ddcf", rockDark: "#b2aa96", pine: "#2d4a34" },
+  summer: { sky: ["#86b6cb", "#eef0e8"], far: "#7d9eab", sea: "#1f6f86", shine: "#a5d0d8", rock: "#e8e1d0", rockDark: "#b8ad93", pine: "#233f2c" },
+  autumn: { sky: ["#cdb9a0", "#f2eadf"], far: "#988f8a", sea: "#4f7480", shine: "#cbc7b8", rock: "#e1d7c6", rockDark: "#b09f86", pine: "#4a3520" },
+};
+
+function pine(x: number, y: number, s: number) {
+  return `M${x} ${y} l${-2 * s} ${-26 * s} l${4 * s} 0Z M${x - 26 * s} ${y - 24 * s} c${8 * s} ${-14 * s} ${44 * s} ${-14 * s} ${52 * s} 0 c${-10 * s} ${6 * s} ${-42 * s} ${6 * s} ${-52 * s} 0Z`;
+}
+
+function Coast({ season, className }: { season: Season; className?: string }) {
+  const c = C[season];
+  const id = `csky-${season}`;
+  return (
+    <svg className={className} viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={c.sky[0]} />
+          <stop offset="0.6" stopColor={c.sky[1]} />
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill={`url(#${id})`} />
+      {/* Istrian coast far across the gulf */}
+      <path fill={c.far} opacity="0.6" d="M0 520 C120 508 240 500 380 506 C520 512 600 516 700 520 L700 524 L0 524Z" />
+      <rect y="522" width="1600" height="378" fill={c.sea} />
+      <g stroke={c.shine} strokeWidth="2" opacity="0.55" strokeLinecap="round">
+        <path d="M120 580 H380" /><path d="M520 610 H700" /><path d="M200 680 H520" /><path d="M640 740 H860" /><path d="M90 800 H300" />
+      </g>
+      {/* limestone cliffs */}
+      <path fill={c.rock} d="M760 900 L800 700 L860 640 L940 610 L1000 560 L1090 520 L1180 470 L1300 440 L1440 420 L1600 410 L1600 900Z" />
+      <path fill={c.rockDark} opacity="0.7" d="M800 700 L860 640 L900 660 L880 760 L840 900 L760 900Z M1000 560 L1090 520 L1060 600 L1020 700 L990 640Z" />
+      <path fill={c.rockDark} opacity="0.4" d="M1180 470 L1300 440 L1270 520 L1220 560Z" />
+      {/* Duino castle */}
+      <g fill={c.pine} opacity="0.85">
+        <rect x="1012" y="486" width="26" height="78" />
+        <path d="M1008 488 L1025 470 L1042 488Z" />
+        <rect x="1038" y="520" width="70" height="44" />
+        <path d="M1036 522 L1073 504 L1110 522Z" />
+      </g>
+      {/* umbrella pines along the clifftop */}
+      <g fill={c.pine}>
+        <path d={pine(1180, 476, 1.3)} /><path d={pine(1250, 458, 1.6)} /><path d={pine(1340, 444, 1.2)} />
+        <path d={pine(1420, 432, 1.5)} /><path d={pine(1520, 420, 1.8)} /><path d={pine(940, 616, 1.1)} />
+      </g>
+      <path fill={c.sea} opacity="0.35" d="M0 860 C300 850 500 866 760 856 L760 900 L0 900Z" />
+    </svg>
+  );
+}
+
+export default function Landscape({ season, className, kind = "alpine" }: { season: Season; className?: string; kind?: SceneKind }) {
+  if (kind === "coast") return <Coast season={season} className={className} />;
   const c = P[season];
   const id = `sky-${season}`;
   return (

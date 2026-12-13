@@ -20,6 +20,10 @@ create table if not exists houses (
   address text not null default '',
   rules text not null default '',
   photo_url text not null default '',
+  scene text not null default 'alpine' check (scene in ('alpine', 'coast')),  -- drawn backdrop + default photos
+  lat double precision not null default 46.2786,   -- for the weather
+  lon double precision not null default 13.8888,
+  webcam_url text not null default '',
   sort int not null default 0,
   created_at timestamptz not null default now()
 );
@@ -114,9 +118,11 @@ insert into members (email, name, is_admin)
 values ('YOUR_EMAIL@example.com', 'Admin', true)
 on conflict (email) do update set is_admin = true;
 
-insert into houses (slug, name, sort) values
-  ('hisa-1', 'Hiša 1', 1),
-  ('hisa-2', 'Hiša 2', 2)
+insert into houses (slug, name, address, scene, lat, lon, webcam_url, sort) values
+  ('hisa-1', 'Hiša 1', 'Ribčev Laz 82a, 4265 Bohinjsko Jezero, Slovenija', 'alpine', 46.2786, 13.8888,
+   'https://www.whatsupcams.com/en/webcams/slovenia/upper-carniola/bohinj/lake-bohinj-ribcev-laz/', 1),
+  ('hisa-2', 'Hiša 2', 'Aurisina Cave 24, 34011 Aurisina (TS), Italija', 'coast', 45.7550, 13.6670,
+   'https://www.skylinewebcams.com/webcam/italia/friuli-venezia-giulia/trieste/portopiccolo.html', 2)
 on conflict (slug) do nothing;
 
 insert into house_secrets (house_id)

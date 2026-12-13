@@ -166,7 +166,7 @@ export default function Calendar({ t, lang, today, houseId, me, isHost, bookings
             </div>
           </form>
           <div style={{ marginTop: 28 }}>
-            <Weather t={t} lang={lang} start={start} end={end} />
+            <Weather t={t} lang={lang} start={start} end={end} houseId={houseId} />
           </div>
         </div>
       )}

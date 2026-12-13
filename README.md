@@ -9,7 +9,9 @@ The family booking site for the Bohinj houses. Built with Next.js, Supabase (dat
 - **Bookings:** overlaps are allowed. Each stay is either "Visitors welcome" or "Alone time" (shown, not enforced). You can join someone's stay or book both houses.
 - **Approvals:** the house's host approves or declines, with a reason. Requests auto-decline after 5 days. Changes to and cancellations of approved stays need the host's OK again. A host's own bookings are approved straight away.
 - **House info:** address and rules are always visible. The key location and Wi-Fi only show up for people with an approved stay.
-- **Weather:** Open-Meteo forecast for the next ~2 weeks, and typical weather (a 10-year average) for dates further out.
+- **Weather:** per-house Open-Meteo forecast for the next ~2 weeks, typical weather (10-year average) further out.
+- **Live webcam** button per house (editable in Settings).
+- **Add to calendar:** approved stays get a Google Calendar link and an .ics download (Apple/Outlook); the approval email carries the .ics too.
 - **Emails:** the host gets every request, change, and cancellation. Guests get updates on their own stay plus a reminder 2 days before arrival.
 - **Stats:** nights per person, visible to hosts and admins.
 - **Admin page:** whitelist, per-person house access, hosts, and adding houses.
@@ -52,7 +54,7 @@ Open the site, enter your email, and sign in. Then go to **Nastavitve / Settings
 - rename the houses or add more.
 
 ## Photos
-The default photos are free Unsplash shots of Bohinj, one per season, set in `lib/season.ts`. To use your own, put files in `public/` (for example `public/summer.jpg`) and change the links to `/summer.jpg`. You can give each house its own photo on the Settings page.
+The default photos are free Unsplash shots (Unsplash License) of Lake Bohinj, one per season, and of the Duino coast next to Aurisina, set in `lib/season.ts`. Local design preview without a database: `MOCK=1 npm run build && MOCK=1 npm start`. To use your own, put files in `public/` (for example `public/summer.jpg`) and change the links to `/summer.jpg`. You can give each house its own photo on the Settings page.
 
 ## Local development
 ```bash

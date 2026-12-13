@@ -15,7 +15,7 @@ export default async function Home() {
     <>
       <Header />
       <main className="hero">
-        <Scene season={season} photo={PHOTOS[season]} />
+        <Scene season={season} photo={PHOTOS.alpine[season]} />
         <div className="wrap">
           <p className="label" style={{ color: "rgba(255,255,255,.8)" }}>{t.tagline}</p>
           <h1 style={{ marginTop: 14 }}>{t.loginTitle}</h1>

@@ -10,7 +10,7 @@ export default async function Header({ member, solid, isHost }: { member?: Membe
     <div className={solid ? "bar solid" : "bar"}>
       <div className="wrap">
         <Link href={member ? "/houses" : "/"} className="logo">
-          Bohinj<small>{t.tagline.split(" ").slice(0, 2).join(" ")}</small>
+          {t.brand}<small>Bohinj · Nabrežina</small>
         </Link>
         <nav className="nav">
           {member && <Link href="/houses">{t.houses}</Link>}

@@ -44,7 +44,7 @@ export async function GET(req: NextRequest) {
   const { data: arriving } = await db.from("bookings").select("*").eq("status", "approved").eq("reminder_sent", false).lte("start_date", soon).gte("start_date", today());
   for (const b of arriving ?? []) {
     const h = house(b.house_id);
-    await sendMail(mail(b.member_id), `Kmalu v Bohinju: ${h?.name}`, [
+    await sendMail(mail(b.member_id), `Kmalu odhod: ${h?.name}`, [
       `Prihod: ${fmt(b.start_date, "sl", { weekday: "long", day: "numeric", month: "long" })}. Odhod: ${fmt(b.end_date, "sl", { weekday: "long", day: "numeric", month: "long" })}.`,
       h?.address ? `Naslov: ${h.address}` : "",
       "Lokacijo ključa, Wi-Fi in vremensko napoved najdete na strani hiše.",

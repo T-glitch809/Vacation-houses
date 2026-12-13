@@ -6,7 +6,8 @@ import { getDict } from "@/lib/i18n";
 import { nightsLabel } from "@/lib/dict";
 import { adminClient } from "@/lib/supabase/server";
 import { currentSeason } from "@/lib/season";
-import { photoFor } from "@/lib/photo";
+import { photoFor, safeUrl } from "@/lib/photo";
+import { googleLink } from "@/lib/calendar";
 import Scene from "@/components/Scene";
 import Footer from "@/components/Footer";
 import { today, fmt, nights } from "@/lib/dates";
@@ -54,11 +55,16 @@ export default async function HousePage({ params }: { params: Promise<{ slug: st
     <>
       <Header member={me} isHost={isAnyHost} />
       <section className="hero short">
-        <Scene season={season} photo={photoFor(house.photo_url, season)} />
+        <Scene season={season} kind={house.scene} photo={photoFor(house.photo_url, season, house.scene)} />
         <div className="wrap">
           <Link href="/houses" className="label" style={{ color: "rgba(255,255,255,.85)", textDecoration: "none" }}>← {t.backHouses}</Link>
           <h1 style={{ marginTop: 12 }}>{house.name}</h1>
-          {host && <p className="lead">{t.host}: {host}</p>}
+          {host && <p className="lead">{t.host}: {host}{house.address ? ` · ${house.address}` : ""}</p>}
+          {safeUrl(house.webcam_url) && (
+            <a className="btn ghost-light" href={safeUrl(house.webcam_url)!} target="_blank" rel="noopener noreferrer" style={{ marginTop: 22 }}>
+              <span className="live" aria-hidden="true" />{t.webcam} ↗
+            </a>
+          )}
         </div>
       </section>
 
@@ -109,6 +115,15 @@ export default async function HousePage({ params }: { params: Promise<{ slug: st
                       <span className="muted">{b.decline_reason === "auto" ? t.autoDeclined : b.decline_reason}</span>
                     )}
                     {b.pending_change && <span className="badge pending">{t.changePending}</span>}
+                    {b.status === "approved" && (
+                      <div className="addcal">
+                        <span>{t.approvedCal}</span>
+                        <div className="row">
+                          <a className="btn small" href={googleLink(b, house)} target="_blank" rel="noopener noreferrer">{t.googleCal}</a>
+                          <a className="btn small line" href={`/api/ics/${b.id}`} download>{t.icsCal}</a>
+                        </div>
+                      </div>
+                    )}
                     {(b.status === "pending" || b.status === "approved") && !b.pending_change && (
                       <div className="row" style={{ alignItems: "start" }}>
                         <EditStay t={t} b={{ id: b.id, start: b.start_date, end: b.end_date, guests: b.guests, mode: b.mode, note: b.note }} min={now} />
